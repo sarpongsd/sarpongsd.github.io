@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wazuh SIEM Windows SOC Lab | Samuel Sarpong Danso</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header>
+  <h1>Wazuh SIEM – Windows SOC Monitoring Lab</h1>
+  <p>Hands-on SIEM deployment, Windows event monitoring and detection engineering</p>
+  <nav><a href="../../index.html">Back to Portfolio</a></nav>
+</header>
+
+<section>
+  <h2>Project Overview</h2>
+  <p>Built a home SOC monitoring environment using Wazuh SIEM, an Ubuntu Server host and a Windows 11 endpoint running in VMware Workstation. The lab collects Windows events, indexes security data and presents alerts through a custom monitoring dashboard.</p>
+</section>
+
+<section>
+  <h2>Lab Architecture</h2>
+  <ul>
+    <li>Ubuntu Server hosting Wazuh Manager, Wazuh Indexer and Wazuh Dashboard with Docker Compose.</li>
+    <li>Windows 11 virtual machine connected as a Wazuh agent.</li>
+    <li>VMware Workstation used to run the virtual lab environment.</li>
+    <li>Windows Security, System and Application event channels monitored by the agent.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Tools and Technologies</h2>
+  <p>Wazuh SIEM · Ubuntu Linux · Windows 11 · VMware Workstation · Docker · Docker Compose · Windows Event Logs</p>
+</section>
+
+<section>
+  <h2>Implementation</h2>
+  <ul>
+    <li>Deployed the Wazuh single-node stack using Docker Compose.</li>
+    <li>Enrolled and connected a Windows 11 endpoint to the Wazuh manager.</li>
+    <li>Verified Windows event collection and JSON archive ingestion.</li>
+    <li>Investigated Windows failed-logon events (Event ID 4625).</li>
+    <li>Reviewed the built-in Wazuh failed-logon detection, rule 60122.</li>
+    <li>Created custom rules 100100 and 100101 and validated their matching logic with Wazuh Logtest.</li>
+    <li>Built a dashboard with alert severity, top security events, event breakdown and Windows failed-login panels.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Detection Findings</h2>
+  <p>The dashboard showed 23 events matching Wazuh rule 60122 for the Windows 11 lab agent over the selected two-month reporting period. This is a historical dashboard count, not a count of a single test session.</p>
+  <p>Custom rule 100100 and the threshold logic in rule 100101 were validated with Wazuh Logtest. Live alert generation for the custom threshold rule still requires a separate end-to-end validation.</p>
+</section>
+
+<section>
+  <h2>Skills Demonstrated</h2>
+  <p>SIEM deployment · Log analysis · Windows security monitoring · Detection engineering · Linux administration · Docker · Alert investigation · Dashboard development</p>
+</section>
+
+<section>
+  <h2>Next Steps</h2>
+  <ul>
+    <li>Complete end-to-end validation of custom failed-login threshold alerts.</li>
+    <li>Map detections to relevant MITRE ATT&amp;CK techniques.</li>
+    <li>Add genuine dashboard and event-detail screenshots as evidence.</li>
+    <li>Document investigation steps and recommended defensive responses.</li>
+  </ul>
+</section>
+
+<footer><p>&copy; 2026 Samuel Sarpong Danso</p></footer>
+</body>
+</html>
