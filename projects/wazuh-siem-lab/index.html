@@ -1,79 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wazuh SIEM Windows SOC Lab | Samuel Sarpong Danso</title>
-  <link rel="stylesheet" href="../../style.css">
-  <style>
-    .evidence-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
-    .evidence-card{margin:0;padding:12px;border:1px solid #d8dee8;border-radius:12px;background:#fff}
-    .evidence-card img{display:block;width:100%;height:auto;border-radius:8px}
-    .evidence-card figcaption{padding:10px 2px 2px;font-size:.95rem}
-    .evidence-note{font-size:.9rem;opacity:.8}
-  </style>
-</head>
-<body>
-<header>
-  <h1>Wazuh SIEM – Windows SOC Monitoring Lab</h1>
-  <p>Hands-on SIEM deployment, Windows event monitoring and detection engineering</p>
-  <nav><a href="../../index.html">Back to Portfolio</a></nav>
-</header>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wazuh SIEM Windows SOC Lab | Samuel Sarpong Danso</title>
+<link rel="stylesheet" href="../../style.css">
+<style>
+.evidence-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
+.evidence-card{margin:0;padding:12px;border:1px solid #d8dee8;border-radius:12px;background:#fff}
+.evidence-card img{display:block;width:100%;height:auto;border-radius:8px}
+.evidence-card figcaption{padding:10px 2px 2px;font-size:.95rem}
+.evidence-note{font-size:.9rem;opacity:.8}
+</style></head><body>
+<header><h1>Wazuh SIEM – Windows SOC Monitoring Lab</h1><p>Hands-on SIEM deployment, Windows event monitoring and detection engineering</p><nav><a href="../../index.html">Back to Portfolio</a></nav></header>
 <main>
-<section>
-  <h2>Project Overview</h2>
-  <p>Built a home SOC monitoring environment using Wazuh SIEM, an Ubuntu Server host and a Windows endpoint running in VMware Workstation. The lab collects Windows security events and supports alert investigation through the Wazuh dashboard.</p>
-</section>
-<section>
-  <h2>Lab Architecture</h2>
-  <ul>
-    <li>Ubuntu Server hosting the Wazuh single-node stack with Docker Compose.</li>
-    <li>Windows endpoint connected as a Wazuh agent.</li>
-    <li>VMware Workstation used to run the virtual lab environment.</li>
-    <li>Windows Security events monitored by the agent.</li>
-  </ul>
-</section>
-<section>
-  <h2>Tools and Technologies</h2>
-  <p>Wazuh SIEM · Ubuntu Linux · Windows · VMware Workstation · Docker · Docker Compose · Windows Event Logs</p>
-</section>
-<section>
-  <h2>Implementation</h2>
-  <ul>
-    <li>Deployed the Wazuh single-node stack using Docker Compose.</li>
-    <li>Connected a Windows endpoint to the Wazuh manager.</li>
-    <li>Verified Windows event collection and JSON event decoding.</li>
-    <li>Investigated Windows failed-logon events (Event ID 4625).</li>
-    <li>Reviewed the built-in failed-logon detection and tested a custom child rule with Wazuh Logtest.</li>
-  </ul>
-  <p class="evidence-note">The custom threshold rule is still being validated end to end. It is not presented as a confirmed live alert.</p>
-</section>
-<section>
-  <h2>Lab Evidence</h2>
-  <p>Selected screenshots from the working Wazuh lab.</p>
-  <div class="evidence-gallery">
-    <figure class="evidence-card">
-      <a href="screenshots/wazuh-dashboard.jpg" target="_blank" rel="noopener">
-        <img src="screenshots/wazuh-dashboard.jpg" alt="Wazuh security monitoring dashboard screenshot">
-      </a>
-      <figcaption><strong>Wazuh dashboard</strong><br>Security monitoring interface used to review lab activity.</figcaption>
-    </figure>
-  </div>
-</section>
-<section>
-  <h2>Skills Demonstrated</h2>
-  <p>SIEM deployment · Log analysis · Windows security monitoring · Linux administration · Docker · Alert investigation · Detection testing</p>
-</section>
-<section>
-  <h2>Next Steps</h2>
-  <ul>
-    <li>Add further screenshots covering the Windows agent and event investigations.</li>
-    <li>Complete end-to-end validation of custom failed-login threshold alerts.</li>
-    <li>Map confirmed detections to relevant MITRE ATT&amp;CK techniques.</li>
-    <li>Document investigation steps and defensive recommendations.</li>
-  </ul>
-</section>
-</main>
-<footer><p>&copy; 2026 Samuel Sarpong Danso</p></footer>
-</body>
-</html>
+<section><h2>Project Overview</h2><p>Built a home SOC monitoring environment using Wazuh SIEM, an Ubuntu Server host and a Windows endpoint running in VMware Workstation. The lab collects Windows security events and supports alert investigation through the Wazuh dashboard.</p></section>
+<section><h2>Lab Architecture</h2><ul><li>Ubuntu Server hosting the Wazuh single-node stack with Docker Compose.</li><li>Windows endpoint connected as a Wazuh agent.</li><li>VMware Workstation used to run the virtual lab environment.</li><li>Windows Security events monitored by the agent.</li></ul></section>
+<section><h2>Tools and Technologies</h2><p>Wazuh SIEM · Ubuntu Linux · Windows · VMware Workstation · Docker · Docker Compose · Windows Event Logs</p></section>
+<section><h2>Implementation</h2><ul><li>Deployed the Wazuh single-node stack using Docker Compose.</li><li>Connected a Windows endpoint to the Wazuh manager.</li><li>Verified Windows event collection and JSON event decoding.</li><li>Investigated Windows failed-logon events (Event ID 4625).</li><li>Reviewed the built-in failed-logon detection and tested a custom child rule with Wazuh Logtest.</li></ul><p class="evidence-note">The custom threshold rule is still being validated end to end. It is not presented as a confirmed live alert.</p></section>
+<section><h2>Lab Evidence</h2><p>Selected screenshots from the working Wazuh lab. Select an image to view it at full size.</p>
+<div class="evidence-gallery">
+<figure class="evidence-card"><a href="screenshots/wazuh-dashboard.jpg" target="_blank" rel="noopener"><img src="screenshots/wazuh-dashboard.jpg" alt="Wazuh dashboard overview"></a><figcaption><strong>Wazuh dashboard</strong><br>Security monitoring interface used to review lab activity.</figcaption></figure>
+<figure class="evidence-card"><a href="screenshots/windows-agent.jpg" target="_blank" rel="noopener"><img src="screenshots/windows-agent.jpg" alt="Windows endpoint agent evidence"></a><figcaption><strong>Windows agent</strong><br>Endpoint integration and monitoring evidence.</figcaption></figure>
+<figure class="evidence-card"><a href="screenshots/failed-login-search-dashboard.jpg" target="_blank" rel="noopener"><img src="screenshots/failed-login-search-dashboard.jpg" alt="Failed login search dashboard"></a><figcaption><strong>Failed-login investigation</strong><br>Dashboard view used to examine authentication failures.</figcaption></figure>
+<figure class="evidence-card"><a href="screenshots/threat-hunting-overview.jpg" target="_blank" rel="noopener"><img src="screenshots/threat-hunting-overview.jpg" alt="Threat hunting analytics overview"></a><figcaption><strong>Threat-hunting analytics</strong><br>Overview of security event analysis in the lab.</figcaption></figure>
+</div></section>
+<section><h2>Skills Demonstrated</h2><p>SIEM deployment · Log analysis · Windows security monitoring · Linux administration · Docker · Alert investigation · Detection testing</p></section>
+<section><h2>Next Steps</h2><ul><li>Complete end-to-end validation of custom failed-login threshold alerts.</li><li>Map confirmed detections to relevant MITRE ATT&amp;CK techniques.</li><li>Document investigation steps and defensive recommendations.</li></ul></section>
+</main><footer><p>&copy; 2026 Samuel Sarpong Danso</p></footer></body></html>
