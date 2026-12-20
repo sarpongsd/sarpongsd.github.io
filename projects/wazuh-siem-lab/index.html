@@ -1,31 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A practical Wazuh SIEM home lab documenting Windows endpoint monitoring, failed-logon investigation and security event analysis.">
 <title>Wazuh SIEM Windows SOC Lab | Samuel Sarpong Danso</title>
 <link rel="stylesheet" href="../../style.css">
 <style>
+.case-study{max-width:1040px;margin:34px auto;padding:0 18px}
+.case-study section{max-width:none;margin:22px 0;padding:28px}
+.case-study h2{margin-bottom:14px}
+.case-study p{margin:10px 0}
+.case-study ul{padding-left:22px;margin:12px 0}
+.case-study li{margin:7px 0}
+.hero-panel{background:linear-gradient(135deg,#142238,#1b3654);border:1px solid #31516f}
+.eyebrow{color:#7dd3fc;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700}
+.hero-panel h2{font-size:1.8rem;margin:8px 0}
+.summary-grid,.two-col,.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
+.info-tile,.step-card{background:#1e304a;border:1px solid #34516e;border-radius:10px;padding:16px}
+.info-tile strong,.step-card strong{display:block;color:#7dd3fc;margin-bottom:6px}
+.architecture{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0}
+.architecture span{background:#1e304a;border:1px solid #45617f;border-radius:9px;padding:12px 14px}
+.architecture b{color:#7dd3fc}
+.tag-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag-list span{border:1px solid #45617f;border-radius:20px;padding:5px 10px;font-size:.88rem;color:#dbeafe}
+.callout{border-left:4px solid #38bdf8;background:#1e304a;padding:14px 17px;border-radius:5px;margin:16px 0}
 .evidence-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
-.evidence-card{margin:0;padding:12px;border:1px solid #d8dee8;border-radius:12px;background:#fff}
-.evidence-card img{display:block;width:100%;height:auto;border-radius:8px}
-.evidence-card figcaption{padding:10px 2px 2px;font-size:.95rem}
-.evidence-note{font-size:.9rem;opacity:.8}
-</style></head><body>
-<header><h1>Wazuh SIEM – Windows SOC Monitoring Lab</h1><p>Hands-on SIEM deployment, Windows event monitoring and detection engineering</p><nav><a href="../../index.html">Back to Portfolio</a></nav></header>
-<main>
-<section><h2>Project Overview</h2><p>Built a home SOC monitoring environment using Wazuh SIEM, an Ubuntu Server host and a Windows endpoint running in VMware Workstation. The lab collects Windows security events and supports alert investigation through the Wazuh dashboard.</p></section>
-<section><h2>Lab Architecture</h2><ul><li>Ubuntu Server hosting the Wazuh single-node stack with Docker Compose.</li><li>Windows endpoint connected as a Wazuh agent.</li><li>VMware Workstation used to run the virtual lab environment.</li><li>Windows Security events monitored by the agent.</li></ul></section>
-<section><h2>Tools and Technologies</h2><p>Wazuh SIEM · Ubuntu Linux · Windows · VMware Workstation · Docker · Docker Compose · Windows Event Logs</p></section>
-<section><h2>Implementation</h2><ul><li>Deployed the Wazuh single-node stack using Docker Compose.</li><li>Connected a Windows endpoint to the Wazuh manager.</li><li>Verified Windows event collection and JSON event decoding.</li><li>Investigated Windows failed-logon events (Event ID 4625).</li><li>Reviewed the built-in failed-logon detection and tested a custom child rule with Wazuh Logtest.</li></ul><p class="evidence-note">The custom threshold rule is still being validated end to end. It is not presented as a confirmed live alert.</p></section>
-<section><h2>Lab Evidence</h2><p>Selected screenshots from the working Wazuh lab. Select an image to view it at full size.</p>
+.evidence-card{margin:0;padding:12px;border:1px solid #34516e;border-radius:12px;background:#1e304a}
+.evidence-card a{display:block}
+.evidence-card img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;border-radius:8px;background:#0b1220}
+.evidence-card figcaption{padding:11px 2px 3px;font-size:.93rem;color:#dbe7f5}
+.evidence-card figcaption strong{color:#7dd3fc}
+.evidence-note{font-size:.9rem;opacity:.9}
+.back-link{display:inline-block;margin-top:14px}
+@media(max-width:600px){.case-study section{padding:21px}.hero-panel h2{font-size:1.5rem}.architecture{align-items:stretch;flex-direction:column}.architecture b{text-align:center}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow">Cybersecurity home lab · Project case study</p>
+<h1>Wazuh SIEM – Windows SOC Monitoring Lab</h1>
+<p>Deploying a SIEM, onboarding a Windows endpoint and investigating authentication events.</p>
+<nav><a href="../../index.html">Back to Portfolio</a></nav>
+</header>
+<main class="case-study">
+<section class="hero-panel">
+<p class="eyebrow">Project overview</p>
+<h2>Building a small security monitoring environment</h2>
+<p>I built a hands-on lab to practise the core workflow of a Security Operations Centre (SOC): collect endpoint telemetry, search security events, investigate suspicious activity and validate detection logic.</p>
+<div class="summary-grid">
+<div class="info-tile"><strong>Platform</strong>Wazuh SIEM single-node stack</div>
+<div class="info-tile"><strong>Endpoint</strong>Windows agent</div>
+<div class="info-tile"><strong>Host environment</strong>Ubuntu Server on VMware Workstation</div>
+<div class="info-tile"><strong>Investigation focus</strong>Windows failed logons (Event ID 4625)</div>
+</div>
+</section>
+
+<section>
+<h2>1. Problem and objective</h2>
+<p>A SOC analyst needs visibility into endpoint activity and a repeatable way to investigate events that may indicate account misuse. The objective of this lab was to create a working monitoring path from a Windows endpoint into Wazuh, then use the collected data to examine failed authentication activity.</p>
+</section>
+
+<section>
+<h2>2. Lab architecture</h2>
+<p>The environment uses a Wazuh server stack and a separately monitored Windows endpoint. Windows security events are collected by the agent and made available for review in the Wazuh dashboard.</p>
+<div class="architecture" aria-label="Lab event flow">
+<span><strong>Windows endpoint</strong><br><small>Security event logs</small></span><b>→</b>
+<span><strong>Wazuh agent</strong><br><small>Event collection</small></span><b>→</b>
+<span><strong>Wazuh server</strong><br><small>Analysis and indexing</small></span><b>→</b>
+<span><strong>Wazuh dashboard</strong><br><small>Search and investigation</small></span>
+</div>
+<div class="callout"><strong>Environment:</strong> Ubuntu Server hosts the Wazuh single-node stack using Docker Compose. VMware Workstation is used to run the virtual lab.</div>
+</section>
+
+<section>
+<h2>3. Tools and technologies</h2>
+<div class="tag-list">
+<span>Wazuh SIEM</span><span>Ubuntu Linux</span><span>Windows</span><span>VMware Workstation</span><span>Docker</span><span>Docker Compose</span><span>Windows Event Logs</span><span>Wazuh Logtest</span>
+</div>
+</section>
+
+<section>
+<h2>4. Implementation workflow</h2>
+<div class="two-col">
+<div class="step-card"><strong>01 · Deploy</strong>Set up the Wazuh single-node environment on Ubuntu Server using Docker Compose.</div>
+<div class="step-card"><strong>02 · Onboard</strong>Connect the Windows endpoint to the Wazuh manager and check that the agent is communicating.</div>
+<div class="step-card"><strong>03 · Verify telemetry</strong>Review incoming Windows events and confirm that event data is being collected and decoded.</div>
+<div class="step-card"><strong>04 · Investigate</strong>Search for failed-logon activity, focusing on Windows Security Event ID 4625.</div>
+<div class="step-card"><strong>05 · Test detection logic</strong>Review the built-in failed-logon detection and use Wazuh Logtest to test a custom child rule.</div>
+</div>
+</section>
+
+<section>
+<h2>5. Investigation: failed Windows logons</h2>
+<p>The investigation focused on Event ID 4625, which records an unsuccessful logon attempt. I used the Wazuh dashboard to search and review the available authentication-failure events.</p>
+<ul>
+<li>Located failed-logon events in the collected Windows telemetry.</li>
+<li>Reviewed the event details and fields available for investigation.</li>
+<li>Used dashboard searches to explore the event data and its context.</li>
+<li>Examined the existing Wazuh detection and began testing custom rule logic.</li>
+</ul>
+<p class="callout"><strong>Validation status:</strong> The custom threshold rule has been tested with Wazuh Logtest, but end-to-end confirmation of a live threshold alert is still outstanding. This project does not claim that the custom alert is fully operational.</p>
+</section>
+
+<section>
+<h2>6. Lab evidence</h2>
+<p>These screenshots document the environment and investigation. The continuation images are included as separate parts because the full dashboard views did not fit into a single screenshot.</p>
 <div class="evidence-gallery">
-<figure class="evidence-card"><a href="screenshots/wazuh%20dashboard.png" target="_blank" rel="noopener"><img src="screenshots/wazuh%20dashboard.png" alt="Wazuh dashboard overview"></a><figcaption><strong>Wazuh dashboard</strong><br>Security monitoring interface used to review lab activity.</figcaption></figure>
-<figure class="evidence-card"><a href="screenshots/wazuh%20agent.png" target="_blank" rel="noopener"><img src="screenshots/wazuh%20agent.png" alt="Windows endpoint agent evidence"></a><figcaption><strong>Windows agent</strong><br>Endpoint integration and monitoring evidence.</figcaption></figure>
-<figure class="evidence-card"><a href="screenshots/failed-login-search-dashboard.png" target="_blank" rel="noopener"><img src="screenshots/failed-login-search-dashboard.png" alt="Failed login search dashboard, first screenshot"></a><figcaption><strong>Failed-login investigation – part 1</strong><br>First section of the authentication-failure investigation.</figcaption></figure>
-<figure class="evidence-card"><a href="screenshots/failed-login-search-dashboard%201.png" target="_blank" rel="noopener"><img src="screenshots/failed-login-search-dashboard%201.png" alt="Failed login search dashboard, continuation"></a><figcaption><strong>Failed-login investigation – continuation</strong><br>Additional section showing the continuation of the dashboard evidence.</figcaption></figure>
-<figure class="evidence-card"><a href="screenshots/threat-hunting-overview.png" target="_blank" rel="noopener"><img src="screenshots/threat-hunting-overview.png" alt="Threat hunting overview, first screenshot"></a><figcaption><strong>Threat-hunting overview – part 1</strong><br>First section of the threat-hunting evidence.</figcaption></figure>
-<figure class="evidence-card"><a href="screenshots/threat-hunting-overview%201.png" target="_blank" rel="noopener"><img src="screenshots/threat-hunting-overview%201.png" alt="Threat hunting overview, continuation"></a><figcaption><strong>Threat-hunting overview – continuation</strong><br>Additional section showing the continuation of the threat-hunting evidence.</figcaption></figure>
-</div></section>
-<section><h2>Skills Demonstrated</h2><p>SIEM deployment · Log analysis · Windows security monitoring · Linux administration · Docker · Alert investigation · Detection testing</p></section>
-<section><h2>Next Steps</h2><ul><li>Complete end-to-end validation of custom failed-login threshold alerts.</li><li>Map confirmed detections to relevant MITRE ATT&amp;CK techniques.</li><li>Document investigation steps and defensive recommendations.</li></ul></section>
-</main><footer><p>&copy; 2026 Samuel Sarpong Danso</p></footer></body></html>
+<figure class="evidence-card"><a href="screenshots/wazuh%20dashboard.png" target="_blank" rel="noopener"><img src="screenshots/wazuh%20dashboard.png" alt="Wazuh dashboard overview"></a><figcaption><strong>Wazuh dashboard</strong><br>Overview of the SIEM interface.</figcaption></figure>
+<figure class="evidence-card"><a href="screenshots/wazuh%20agent.png" target="_blank" rel="noopener"><img src="screenshots/wazuh%20agent.png" alt="Windows endpoint agent evidence"></a><figcaption><strong>Windows agent</strong><br>Endpoint onboarding and monitoring evidence.</figcaption></figure>
+<figure class="evidence-card"><a href="screenshots/failed-login-search-dashboard.png" target="_blank" rel="noopener"><img src="screenshots/failed-login-search-dashboard.png" alt="Failed login search dashboard part one"></a><figcaption><strong>Failed-logon investigation · Part 1</strong><br>First section of the authentication-failure search.</figcaption></figure>
+<figure class="evidence-card"><a href="screenshots/failed-login-search-dashboard%201.png" target="_blank" rel="noopener"><img src="screenshots/failed-login-search-dashboard%201.png" alt="Failed login search dashboard continuation"></a><figcaption><strong>Failed-logon investigation · Continuation</strong><br>Additional section of the same dashboard view.</figcaption></figure>
+<figure class="evidence-card"><a href="screenshots/threat-hunting-overview.png" target="_blank" rel="noopener"><img src="screenshots/threat-hunting-overview.png" alt="Threat hunting overview part one"></a><figcaption><strong>Threat-hunting overview · Part 1</strong><br>First section of the security event analysis view.</figcaption></figure>
+<figure class="evidence-card"><a href="screenshots/threat-hunting-overview%201.png" target="_blank" rel="noopener"><img src="screenshots/threat-hunting-overview%201.png" alt="Threat hunting overview continuation"></a><figcaption><strong>Threat-hunting overview · Continuation</strong><br>Additional section of the same analysis view.</figcaption></figure>
+</div>
+</section>
+
+<section>
+<h2>7. Skills demonstrated</h2>
+<ul>
+<li>Deploying and navigating a SIEM platform.</li>
+<li>Linux server and Docker Compose fundamentals.</li>
+<li>Windows endpoint onboarding and event-log monitoring.</li>
+<li>Searching, filtering and reviewing security telemetry.</li>
+<li>Investigating authentication failures and interpreting Event ID 4625.</li>
+<li>Testing Wazuh detection logic with Wazuh Logtest.</li>
+</ul>
+</section>
+
+<section>
+<h2>8. Current outcome and next steps</h2>
+<p>The lab demonstrates a working Wazuh deployment, a connected Windows endpoint and hands-on review of Windows authentication events. The next stage is to finish validating the custom detection from event generation through to a visible alert.</p>
+<ul>
+<li>Complete end-to-end testing of the custom failed-logon threshold rule.</li>
+<li>Capture evidence of a confirmed alert and document the investigation workflow.</li>
+<li>Map validated detection logic to relevant MITRE ATT&amp;CK techniques.</li>
+<li>Record practical defensive recommendations and lessons learned.</li>
+</ul>
+<p class="evidence-note">Only outcomes supported by the current lab evidence are described here; further detection work will be added once verified.</p>
+<a class="back-link" href="../../index.html">← Back to portfolio</a>
+</section>
+</main>
+<footer><p>&copy; 2026 Samuel Sarpong Danso</p></footer>
+</body>
+</html>
