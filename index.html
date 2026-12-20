@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Samuel Sarpong Danso's IT support and cybersecurity portfolio, featuring hands-on SOC and Wazuh SIEM projects.">
     <title>Samuel Sarpong Danso | IT & Cybersecurity</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -43,11 +44,29 @@
 
 <section id="projects">
     <h2>Cybersecurity Projects</h2>
-    <div class="project">
-        <h3>Wazuh SIEM – Windows SOC Monitoring Lab</h3>
-        <p>Deployed Wazuh with Docker, connected a Windows 11 endpoint, analysed security events and built a custom SOC monitoring dashboard.</p>
-        <a href="projects/wazuh-siem-lab/">View Project →</a>
-    </div>
+
+    <article class="project project-featured">
+        <a class="project-preview" href="projects/wazuh-siem-lab/" aria-label="Open Wazuh SIEM Windows SOC Monitoring Lab project">
+            <img src="projects/wazuh-siem-lab/screenshots/wazuh-dashboard.jpg"
+                 alt="Screenshot of the Wazuh security monitoring dashboard"
+                 loading="lazy">
+            <span class="preview-label">Featured project</span>
+        </a>
+        <div class="project-content">
+            <p class="project-kicker">SIEM · BLUE TEAM · WINDOWS SECURITY</p>
+            <h3>Wazuh SIEM – Windows SOC Monitoring Lab</h3>
+            <p>Built a hands-on SOC lab using Wazuh, Docker and a Windows endpoint. Collected and examined Windows security events, investigated failed logons (Event ID 4625), and tested custom detection logic.</p>
+            <ul class="project-tags" aria-label="Project technologies">
+                <li>Wazuh</li>
+                <li>Docker</li>
+                <li>Windows</li>
+                <li>Ubuntu</li>
+                <li>Log analysis</li>
+            </ul>
+            <a class="project-link" href="projects/wazuh-siem-lab/">View Project <span aria-hidden="true">→</span></a>
+        </div>
+    </article>
+
     <div class="project">
         <h3>Active Directory Lab</h3>
         <p>Practising Windows Server administration and user management.</p>
